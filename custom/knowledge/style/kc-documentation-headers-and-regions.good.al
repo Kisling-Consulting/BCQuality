@@ -11,6 +11,21 @@ codeunit XXXXX "KC Documentation Sample"
     begin
         exit(true);
     end;
+
+    procedure GetDeniedTicketNo(): Code[20]
+    begin
+        exit(TicketNo);
+    end;
+
+    procedure SetDeniedPrevTimeEnding()
+    begin
+        DeniedPrevTimeEnding := true;
+    end;
+
+    var
+        TicketNo: Code[20];
+        DeniedPrevTimeEnding: Boolean;
+
     #endregion I755
 }
 #endregion I002

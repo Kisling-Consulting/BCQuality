@@ -47,6 +47,14 @@ The same feature has different notation in PTE and AppSource projects.
 - AL uses matching `#region I755` / `#endregion I755` in PTE and
   `#region 755` / `#endregion 755` in AppSource. Each logical addition has a
   matching pair; related additions for one feature may share a pair.
+- Do not put feature regions inside `var` sections, including global variable
+  sections and procedure-local `var` blocks. Add variables without regions; the
+  object header and the regions around the code that uses them provide
+  traceability.
+- Use one region for an uninterrupted run of members or statements belonging
+  to the same feature. Do not close and immediately reopen the same feature
+  region between adjacent procedures, fields, actions, or code blocks; blank
+  lines do not interrupt the run.
 - For a newly introduced non-extension object, open its original feature region
   after the object declaration and before `{`, and close it after the final `}`.
   Later changes get inner feature regions while preserving that original outer
@@ -78,8 +86,9 @@ Guessing the profile; mixing `Ixxx` and `xxx`; unsorted/duplicate entries; chang
 an existing title; dropping the introducing feature; adding dates or framed
 headers; moving a new object's opening region before its declaration or inside
 its body; closing it before its final brace; wrapping an extension object or
-its structural clauses; unmatched feature regions; broad cleanup of untouched
-headers. Do not flag required feature metadata as a redundant explanatory comment.
+its structural clauses; unmatched feature regions; regions inside `var`
+sections; adjacent `#endregion I024` / `#region I024` splits for one
+uninterrupted feature run; broad cleanup of untouched headers. Do not flag required feature metadata as a redundant explanatory comment.
 
 ## Samples
 
