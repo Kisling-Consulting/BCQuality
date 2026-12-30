@@ -37,9 +37,11 @@ The same feature has different notation in PTE and AppSource projects.
   item inside its body is valid; a copyright/project/module frame is not required
   and must not be generated.
 - Keep entries unique and strictly ascending by numeric value, including the
-  feature that introduced the object. Keep an existing entry unchanged when
-  its feature is already listed; add the appropriate regions for new code only.
-  Do not invent a feature number or title when the request/history lacks it.
+feature that introduced the object. When a code change uses a feature already
+listed in the object's header, do not add that feature number to the header
+again; use the matching region(s) to mark the changed code. Add a header entry
+only for a feature not yet listed for the object. Do not invent a feature
+number or title when the request/history lacks it.  
 - When a header is touched, remove a legacy copyright/project/module frame,
   authors, dates, and change descriptions without losing original feature numbers
   or titles. Preserve the original feature identity while normalizing the
